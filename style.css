@@ -1,0 +1,757 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.pantalla {
+    display: none;
+    width: 100vw;
+    height: 100vh;
+
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    padding: 20px;
+}
+
+.pantalla.activa {
+    display: flex;
+}
+
+#pantalla1 {
+    background: linear-gradient(135deg, #ffd6e7, #d9e7ff);
+}
+
+.contenido {
+    max-width: 500px;
+}
+
+.emoji-regalo {
+    font-size: 80px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+button {
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+
+    font-size: 18px;
+    cursor: pointer;
+
+    background: white;
+    color: #444;
+
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+#pantalla2 {
+    background: linear-gradient(135deg, #ffe5b4, #ffd1dc);
+}
+
+#pantalla3 {
+    background: linear-gradient(135deg, #d9c2ff, #bde0fe);
+}
+
+#pantalla4 {
+    background: linear-gradient(135deg, #ffb6c1, #ffd166);
+}
+
+.caja {
+    font-size: 120px;
+    margin-bottom: 20px;
+}
+/* =========================
+   PANTALLA 2 - ESPERA
+   ========================= */
+
+#pantalla2 {
+    background: linear-gradient(135deg, #ffe5b4, #ffd1dc);
+}
+
+.espera {
+    animation: aparecerEspera 1s ease;
+}
+
+.circulo-espera {
+    width: 65px;
+    height: 65px;
+
+    border: 6px solid rgba(255, 255, 255, 0.5);
+    border-top: 6px solid #ff8fab;
+
+    border-radius: 50%;
+
+    margin: 0 auto 25px;
+
+    animation: girarCirculo 1s linear infinite;
+}
+
+@keyframes girarCirculo {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.espera h2 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.puntos {
+    font-size: 35px;
+    letter-spacing: 5px;
+}
+
+.puntos span {
+    animation: aparecerPunto 1.5s infinite;
+}
+
+.puntos span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.puntos span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+@keyframes latido {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+}
+
+@keyframes aparecerPunto {
+
+    0%, 100% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+
+@keyframes aparecerEspera {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+/* =========================
+   CELEBRACIÓN FINAL
+   ========================= */
+
+#pantalla3 {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Contenedores */
+
+/* =========================
+   DESTELLO DE LA SORPRESA
+   ========================= */
+
+#destello {
+    position: absolute;
+
+    width: 20px;
+    height: 20px;
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%) scale(0);
+
+    border-radius: 50%;
+
+    background: white;
+
+    opacity: 0;
+
+    z-index: 15;
+
+    pointer-events: none;
+}
+
+#destello.activar {
+    animation: explosionDestello 0.8s ease-out forwards;
+}
+
+@keyframes explosionDestello {
+
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+
+    25% {
+        transform: translate(-50%, -50%) scale(8);
+        opacity: 0.9;
+    }
+
+    60% {
+        transform: translate(-50%, -50%) scale(20);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(30);
+        opacity: 0;
+    }
+
+}
+
+
+/* =========================
+   CONTENEDORES DE CELEBRACIÓN
+   ========================= */
+
+#confeti,
+#globos {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+/* =========================
+   SORPRESA
+   ========================= */
+
+.sorpresa {
+    position: relative;
+
+    z-index: 20;
+
+    text-align: center;
+
+    opacity: 0;
+    transform: scale(0.5);
+
+    pointer-events: none;
+}
+
+.sorpresa.mostrar {
+    animation: aparecerSorpresa 1s ease forwards;
+}
+
+.sorpresa h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.sorpresa p {
+    font-size: 21px;
+}
+
+.emoji-fiesta {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+@keyframes aparecerSorpresa {
+
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================
+   CONFETI
+   ========================= */
+
+.confeti {
+    position: absolute;
+
+    width: 10px;
+    height: 18px;
+
+    top: -30px;
+
+    animation: caerConfeti linear forwards;
+}
+
+@keyframes caerConfeti {
+
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(120vh) rotate(720deg);
+    }
+
+}
+
+
+/* =========================
+   GLOBOS
+   ========================= */
+
+.globo {
+    position: absolute;
+
+    width: 55px;
+    height: 70px;
+
+    bottom: -100px;
+
+    border-radius: 50%;
+
+    animation: subirGlobo linear forwards;
+}
+
+.globo::after {
+    content: "";
+
+    position: absolute;
+
+    width: 2px;
+    height: 80px;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    left: 50%;
+    top: 68px;
+}
+
+@keyframes subirGlobo {
+
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(-120vh) rotate(15deg);
+    }
+
+}
+/* =========================
+   PANTALLA 3 - REGALO
+   ========================= */
+
+#pantalla3 {
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(135deg, #d9c2ff, #bde0fe);
+}
+
+.regalo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* =========================
+   CAJA DE REGALO
+   ========================= */
+
+.caja-regalo {
+    position: relative;
+    width: 190px;
+    height: 150px;
+    margin-bottom: 40px;
+    scale: 1.2;
+    animation: aparecerCaja 0.8s ease;
+}
+
+/* CUERPO */
+
+.cuerpo-caja {
+    position: absolute;
+
+    width: 170px;
+    height: 120px;
+
+    left: 10px;
+    bottom: 0;
+
+    background: #ff8fab;
+
+    border-radius: 5px;
+
+    box-shadow:
+        0 15px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* CINTA VERTICAL */
+
+.cinta-cuerpo {
+    position: absolute;
+
+    width: 35px;
+    height: 120px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: #ffd166;
+}
+
+/* TAPA */
+
+.tapa {
+    position: absolute;
+
+    width: 190px;
+    height: 40px;
+
+    left: 0;
+    top: 0;
+
+    background: #ff6f91;
+
+    border-radius: 6px;
+
+    z-index: 5;
+
+    transform-origin: left center;
+
+    transition: transform 1s ease;
+}
+
+/* CINTA DE LA TAPA */
+
+.cinta-tapa {
+    position: absolute;
+
+    width: 35px;
+    height: 40px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    background: #ffd166;
+}
+
+/* APERTURA */
+
+.caja-regalo.abierta .tapa {
+    transform: rotate(-25deg) translateY(-55px);
+}
+
+/* =========================
+   EFECTO AL ABRIR EL REGALO
+   ========================= */
+
+.caja-regalo.abierta {
+    animation: abrirCaja 1s ease forwards;
+}
+
+@keyframes abrirCaja {
+
+    0% {
+        transform: scale(1);
+    }
+
+    60% {
+        transform: scale(1.08);
+    }
+
+    100% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+}
+
+/* =========================
+   BOTÓN
+   ========================= */
+
+.regalo button {
+    display: block;
+
+    margin: 0 auto;
+}
+
+/* =========================
+   APARICIÓN DE LA CAJA
+   ========================= */
+
+@keyframes aparecerCaja {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+
+/* =========================
+   CELEBRACIÓN FINAL
+   ========================= */
+
+#confeti,
+#globos {
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    overflow: hidden;
+}
+
+
+/* =========================
+   SORPRESA
+   ========================= */
+
+.sorpresa {
+    position: relative;
+
+    z-index: 20;
+
+    text-align: center;
+
+    opacity: 0;
+    transform: scale(0.5);
+
+    pointer-events: none;
+}
+
+.sorpresa.mostrar {
+    animation: aparecerSorpresa 1s ease forwards;
+}
+
+.sorpresa h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.sorpresa p {
+    font-size: 21px;
+}
+
+.emoji-fiesta {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+@keyframes aparecerSorpresa {
+
+    from {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+}
+
+
+/* =========================
+   CONFETI
+   ========================= */
+
+.confeti {
+    position: absolute;
+
+    width: 10px;
+    height: 18px;
+
+    top: -30px;
+
+    animation: caerConfeti linear forwards;
+}
+
+@keyframes caerConfeti {
+
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(120vh) rotate(720deg);
+    }
+
+}
+
+
+/* =========================
+   GLOBOS
+   ========================= */
+
+.globo {
+    position: absolute;
+
+    width: 55px;
+    height: 70px;
+
+    bottom: -100px;
+
+    border-radius: 50%;
+
+    animation: subirGlobo linear forwards;
+}
+
+.globo::after {
+    content: "";
+
+    position: absolute;
+
+    width: 2px;
+    height: 80px;
+
+    background: rgba(0, 0, 0, 0.25);
+
+    left: 50%;
+    top: 68px;
+}
+
+@keyframes subirGlobo {
+
+    from {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    to {
+        transform: translateY(-120vh) rotate(15deg);
+    }
+
+}
+.tarjeta-mensaje {
+    background: rgba(255, 255, 255, 0.9);
+
+    padding: 25px;
+
+    border-radius: 20px;
+
+    max-width: 550px;
+    width: 90vw;
+
+    max-height: 55vh;
+    overflow-y: auto;
+
+    margin: 20px auto;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+
+    text-align: left;
+}
+
+.tarjeta-mensaje p {
+    font-size: 16px;
+    line-height: 1.6;
+
+    margin-bottom: 18px;
+
+    color: #444;
+}
+
+.tarjeta-mensaje p:last-child {
+    text-align: center;
+    margin-bottom: 0;
+}
+.etiqueta-regalo {
+    position: absolute;
+    top: 25px;
+    right: -65px;
+    z-index: 6;
+    transform: rotate(10deg);
+    animation: balancearEtiqueta 3s ease-in-out infinite;
+}
+
+.hilo-etiqueta {
+    width: 2px;
+    height: 35px;
+    background: #9b7653;
+    margin: auto;
+}
+
+.texto-etiqueta {
+    background: #fff1c9;
+    color: #8b6570;
+    padding: 10px 12px;
+    border-radius: 5px 5px 9px 9px;
+    font-size: 13px;
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0,0,0,.15);
+    white-space: nowrap;
+}
+
+@keyframes balancearEtiqueta {
+    0%, 100% {
+        transform: rotate(8deg);
+    }
+    50% {
+        transform: rotate(14deg);
+    }
+}
+.gif-lateral {
+    position: absolute;
+    right: 9%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 480px;
+    z-index: 5;
+}
+
+.gif-lateral img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
